@@ -56,14 +56,15 @@ body {
 
 .app-shell {
   display: grid;
-  grid-template-columns: 340px minmax(560px, 1fr);
+  grid-template-columns: 420px minmax(560px, 1fr);
   min-height: 100vh;
 }
 
 .controls {
+  position: relative;
   overflow-y: auto;
   max-height: 100vh;
-  padding: 22px;
+  padding: 18px 18px 82px;
   background: var(--panel);
   border-right: 1px solid #c1baa8;
   box-shadow: 4px 0 18px rgb(66 59 43 / 10%);
@@ -101,6 +102,44 @@ body {
   margin: 0;
   font-size: 20px;
   letter-spacing: -0.02em;
+}
+
+.control-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #eee9db;
+}
+
+.tab-button {
+  min-height: 34px;
+  border: 0;
+  background: transparent;
+  color: #666052;
+  cursor: pointer;
+  font: 700 10px "Courier New", monospace;
+  text-transform: uppercase;
+}
+
+.tab-button.active {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 1px 5px rgb(66 59 43 / 12%);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.tab-panel.two-column.active {
+  display: grid;
 }
 
 .control-section {
@@ -254,10 +293,16 @@ output {
 .button.secondary { width: 100%; }
 
 .actions {
+  position: sticky;
+  bottom: -82px;
+  z-index: 4;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 12px;
+  margin: 12px -18px -82px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: rgb(248 246 239 / 96%);
 }
 
 .status {

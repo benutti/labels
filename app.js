@@ -341,15 +341,17 @@ function renderLabel() {
     rotatedCanvas.width = height;
     rotatedCanvas.height = width;
     const rotatedContext = rotatedCanvas.getContext("2d");
+    rotatedContext.fillStyle = "#fff";
+    rotatedContext.fillRect(0, 0, height, width);
     rotatedContext.translate(height / 2, width / 2);
-    rotatedContext.rotate(Math.PI / 2);
+    rotatedContext.rotate(-Math.PI / 2);
     rotatedContext.drawImage(baseCanvas, -width / 2, -height / 2);
 
-    elements.canvas.width = PRINTER_WIDTH;
-    elements.canvas.height = PRINTER_WIDTH;
+    elements.canvas.width = width;
+    elements.canvas.height = height;
     ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, PRINTER_WIDTH, PRINTER_WIDTH);
-    ctx.drawImage(rotatedCanvas, (PRINTER_WIDTH - height) / 2, 0);
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(rotatedCanvas, 0, 0, rotatedCanvas.width, rotatedCanvas.height, 0, 0, width, height);
   } else {
     elements.canvas.width = PRINTER_WIDTH;
     elements.canvas.height = height;

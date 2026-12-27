@@ -42,7 +42,7 @@ const elements = {
   printButton: document.querySelector("#printButton")
 };
 
-const ctx = elements.canvas.getContext("2d");
+let ctx = elements.canvas.getContext("2d");
 let bluetoothDevice = null;
 let gattServer = null;
 let controlCharacteristic = null;
@@ -241,8 +241,13 @@ function renderLabel() {
   const height = heightMm * DOTS_PER_MM;
   const width = PRINTER_WIDTH;
 
-  elements.canvas.width = PRINTER_WIDTH;
-  elements.canvas.height = height;
+  const baseCanvas = document.createElement("canvas");
+  baseCanvas.width = PRINTER_WIDTH;
+  baseCanvas.height = height;
+  const baseContext = baseCanvas.getContext("2d");
+  const displayContext = ctx;
+  ctx = baseContext;
+
   elements.canvasSize.textContent = `${widthMm} × ${heightMm} mm`;
   elements.headerFontSizeOutput.value = `${elements.headerFontSize.value} px`;
   elements.bodyFontSizeOutput.value = `${elements.bodyFontSize.value} px`;
@@ -322,19 +327,25 @@ function renderLabel() {
   }
 
   drawPreviewBottomFeed(height);
+
+  ctx = displayContext;
   if (elements.rotation.value === "90") {
-    const snapshot = document.createElement("canvas");
-    snapshot.width = PRINTER_WIDTH;
-    snapshot.height = height;
-    snapshot.getContext("2d").drawImage(elements.canvas, 0, 0);
+    const finalHeight = PRINTER_WIDTH;
+    elements.canvas.width = PRINTER_WIDTH;
+    elements.canvas.height = finalHeight;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, PRINTER_WIDTH, finalHeight);
     ctx.save();
+    ctx.translate(PRINTER_WIDTH / 2, finalHeight / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(baseCanvas, -baseCanvas.width / 2, -baseCanvas.height / 2);
+    ctx.restore();
+  } else {
+    elements.canvas.width = PRINTER_WIDTH;
+    elements.canvas.height = height;
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, PRINTER_WIDTH, height);
-    ctx.translate(PRINTER_WIDTH / 2, height / 2);
-    ctx.rotate(Math.PI / 2);
-    ctx.translate(-height / 2, -PRINTER_WIDTH / 2);
-    ctx.drawImage(snapshot, 0, 0);
-    ctx.restore();
+    ctx.drawImage(baseCanvas, 0, 0);
   }
 }
 
@@ -567,6 +578,7 @@ function restoreSettings() {
       uploadedImage = image;
       uploadedImageDataUrl = reader.result;
       renderLabel();
+      saveSettings();
       refreshSavedLabels();
       saveSettings();
     };
@@ -745,3 +757,10 @@ if (borderPreset) {
 
 renderLabel();
 refreshSavedLabels();
+
+if (window.matchMedia("(max-width: 980px)").matches) {
+  window.addEventListener("resize", () => window.scrollTo(0, 0), { passive: true });
+  document.addEventListener("focusin", () => {
+    window.requestAnimationFrame(() => window.scrollTo(0, 0));
+  }, { passive: true });
+}

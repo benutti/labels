@@ -242,7 +242,7 @@ function renderLabel() {
   const width = PRINTER_WIDTH;
 
   const baseCanvas = document.createElement("canvas");
-  baseCanvas.width = PRINTER_WIDTH;
+  baseCanvas.width = width;
   baseCanvas.height = height;
   const baseContext = baseCanvas.getContext("2d");
   const displayContext = ctx;
@@ -254,14 +254,21 @@ function renderLabel() {
   elements.labelHeightOutput.value = `${heightMm} mm`;
 
   ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, PRINTER_WIDTH, height);
+  ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = "#000";
   ctx.textBaseline = "alphabetic";
 
   const margin = Number(elements.margin.value);
   const borderWeight = Number(elements.borderWidth.value);
   const printableWidth = width - margin * 2;
-  drawBorder(selectedBorder(), margin, margin, printableWidth, height - margin * 2, borderWeight);
+  drawBorder(
+    selectedBorder(),
+    margin,
+    margin,
+    printableWidth,
+    height - margin * 2,
+    borderWeight
+  );
 
   ctx.textAlign = elements.textAlign.value;
   ctx.textBaseline = "middle";
@@ -330,16 +337,19 @@ function renderLabel() {
 
   ctx = displayContext;
   if (elements.rotation.value === "90") {
-    const finalHeight = PRINTER_WIDTH;
+    const rotatedCanvas = document.createElement("canvas");
+    rotatedCanvas.width = height;
+    rotatedCanvas.height = width;
+    const rotatedContext = rotatedCanvas.getContext("2d");
+    rotatedContext.translate(height / 2, width / 2);
+    rotatedContext.rotate(Math.PI / 2);
+    rotatedContext.drawImage(baseCanvas, -width / 2, -height / 2);
+
     elements.canvas.width = PRINTER_WIDTH;
-    elements.canvas.height = finalHeight;
+    elements.canvas.height = PRINTER_WIDTH;
     ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, PRINTER_WIDTH, finalHeight);
-    ctx.save();
-    ctx.translate(PRINTER_WIDTH / 2, finalHeight / 2);
-    ctx.rotate(Math.PI / 2);
-    ctx.drawImage(baseCanvas, -baseCanvas.width / 2, -baseCanvas.height / 2);
-    ctx.restore();
+    ctx.fillRect(0, 0, PRINTER_WIDTH, PRINTER_WIDTH);
+    ctx.drawImage(rotatedCanvas, (PRINTER_WIDTH - height) / 2, 0);
   } else {
     elements.canvas.width = PRINTER_WIDTH;
     elements.canvas.height = height;
@@ -755,12 +765,12 @@ if (borderPreset) {
   }
 }
 
+const testParams = new URLSearchParams(window.location.search);
+if (testParams.has("width")) elements.labelWidth.value = testParams.get("width");
+if (testParams.has("height")) elements.labelHeight.value = testParams.get("height");
+if (testParams.has("rotation")) elements.rotation.value = testParams.get("rotation");
+if (testParams.has("header")) elements.headerText.value = testParams.get("header");
+if (testParams.has("body")) elements.bodyText.value = testParams.get("body");
+
 renderLabel();
 refreshSavedLabels();
-
-if (window.matchMedia("(max-width: 980px)").matches) {
-  window.addEventListener("resize", () => window.scrollTo(0, 0), { passive: true });
-  document.addEventListener("focusin", () => {
-    window.requestAnimationFrame(() => window.scrollTo(0, 0));
-  }, { passive: true });
-}

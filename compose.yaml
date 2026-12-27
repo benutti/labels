@@ -1,6 +1,6 @@
 services:
   label-designer:
-    build: .
+    image: ghcr.io/benutti/labels:latest
     container_name: label-designer
     restart: unless-stopped
     ports:

@@ -1,11 +1,13 @@
 :root {
   color-scheme: light;
-  --ink: #1d1d1b;
-  --paper: #f1eee5;
-  --panel: #f8f6ef;
-  --line: #d3cdbc;
-  --red: #b64a32;
-  --green: #2f5d50;
+  --ink: #17191c;
+  --muted: #6b7280;
+  --paper: #f7f7f5;
+  --panel: #ffffff;
+  --line: #e4e5e7;
+  --red: #b84b32;
+  --green: #176b57;
+  --accent-soft: #f8ece7;
 }
 
 * { box-sizing: border-box; }
@@ -13,9 +15,9 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: var(--ink);
-  background: #d8d4c7;
+  background: #eceef0;
 }
 
 @media (max-width: 760px) {
@@ -26,67 +28,91 @@ body {
   .app-shell {
     display: flex;
     flex-direction: column;
+    min-height: 100dvh;
   }
 
   .controls {
     order: 2;
     max-height: none;
+    overflow: visible;
+    padding: 12px 12px 104px;
     border-right: 0;
-    border-top: 1px solid #c1baa8;
+    border-top: 1px solid var(--line);
   }
 
   .workspace {
     order: 1;
-    min-height: 52vh;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-height: 42dvh;
+    max-height: 42dvh;
   }
 
   .canvas-stage {
-    min-height: 360px;
-    padding: 24px 12px;
+    min-height: 0;
+    padding: 14px 10px;
   }
 
   #labelCanvas {
-    max-width: 96%;
+    max-width: 94%;
+    max-height: 32dvh;
   }
 
   .workspace-bar {
     height: 46px;
   }
+
+  .actions {
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    width: auto;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .border-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .app-shell {
   display: grid;
-  grid-template-columns: 340px minmax(560px, 1fr);
+  grid-template-columns: 380px minmax(520px, 1fr);
+  gap: 0;
   min-height: 100vh;
 }
 
 .controls {
   overflow-y: auto;
   max-height: 100vh;
-  padding: 22px;
+  padding: 16px 16px 96px;
   background: var(--panel);
-  border-right: 1px solid #c1baa8;
-  box-shadow: 4px 0 18px rgb(66 59 43 / 10%);
+  border-right: 1px solid var(--line);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--ink);
+  margin: 0 0 12px;
+  padding: 6px 2px 14px;
+  border-bottom: 1px solid var(--line);
 }
 
 .brand-mark {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   place-items: center;
-  border: 3px double var(--ink);
-  border-radius: 50%;
+  border-radius: 10px;
+  background: var(--ink);
+  color: white;
   font-family: Georgia, serif;
-  font-size: 26px;
+  font-size: 22px;
   font-style: italic;
 }
 
@@ -99,27 +125,35 @@ body {
 
 .brand h1 {
   margin: 0;
-  font-size: 20px;
-  letter-spacing: -0.02em;
+  font-size: 17px;
+  letter-spacing: -0.03em;
 }
 
 .control-section {
-  margin: 12px 0;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  margin: 8px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 25 28 / 3%);
 }
 
 .control-section h2 {
   margin: 0 0 9px;
-  font: 700 11px/1 "Courier New", monospace;
-  letter-spacing: 0.14em;
+  color: #30343a;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 label {
   display: block;
   margin-bottom: 5px;
-  font: 700 11px/1.2 "Courier New", monospace;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
@@ -143,11 +177,12 @@ input[type="range"] {
 
 textarea,
 select {
-  border: 1px solid #aaa38f;
-  border-radius: 2px;
-  background: #fffef8;
+  border: 1px solid #d7d9dc;
+  border-radius: 8px;
+  background: #fff;
   color: var(--ink);
-  font: 16px Georgia, serif;
+  font-family: inherit;
+  font-size: 14px;
 }
 
 #savedLabelName {
@@ -175,7 +210,7 @@ textarea {
 }
 
 select {
-  height: 34px;
+  height: 38px;
   padding: 4px 8px;
 }
 
@@ -207,8 +242,8 @@ output {
 
 .border-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .border-grid label {
@@ -223,28 +258,31 @@ output {
 
 .border-grid span {
   display: grid;
-  height: 42px;
+  height: 40px;
   place-items: center;
-  border: 1px solid #aaa38f;
-  background: #fffef8;
-  font-size: 9px;
+  border: 1px solid #dfe1e4;
+  border-radius: 8px;
+  background: #fafafa;
+  font-size: 10px;
   text-align: center;
 }
 
 .border-grid input:checked + span {
-  border: 2px solid var(--red);
-  background: #f6eadf;
+  border-color: var(--red);
+  background: var(--accent-soft);
   color: #803720;
+  box-shadow: inset 0 0 0 1px var(--red);
 }
 
 .button {
   min-height: 38px;
-  border: 1px solid var(--ink);
-  border-radius: 2px;
-  background: #fffef8;
+  border: 1px solid #d7d9dc;
+  border-radius: 9px;
+  background: #fff;
   color: var(--ink);
   cursor: pointer;
-  font: 700 11px "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
@@ -254,10 +292,21 @@ output {
 .button.secondary { width: 100%; }
 
 .actions {
+  position: fixed;
+  left: 16px;
+  bottom: 12px;
+  z-index: 20;
+  width: 348px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 12px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 8px 24px rgb(23 25 28 / 12%);
+  backdrop-filter: blur(8px);
 }
 
 .status {
@@ -289,11 +338,7 @@ output {
   display: grid;
   grid-template-rows: 54px 1fr;
   min-width: 0;
-  background:
-    linear-gradient(rgb(255 255 255 / 25%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 25%) 1px, transparent 1px),
-    #cec8b6;
-  background-size: 24px 24px;
+  background: #eceef0;
 }
 
 .workspace-bar {
@@ -301,9 +346,10 @@ output {
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  border-bottom: 1px solid #aaa38f;
-  background: rgb(248 246 239 / 92%);
-  font: 700 12px "Courier New", monospace;
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / 92%);
+  font-size: 12px;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
@@ -311,13 +357,14 @@ output {
   display: grid;
   place-items: center;
   overflow: auto;
-  padding: 48px;
+  padding: 40px;
 }
 
 #labelCanvas {
   max-width: 82%;
   max-height: 72vh;
-  border: 1px solid #8d8674;
+  border: 1px solid #d7d9dc;
+  border-radius: 4px;
   background: white;
-  box-shadow: 0 18px 45px rgb(55 48 31 / 24%);
+  box-shadow: 0 12px 34px rgb(23 25 28 / 14%);
 }

@@ -1,0 +1,12 @@
+services:
+  label-designer:
+    build: .
+    container_name: label-designer
+    restart: unless-stopped
+    ports:
+      - "8766:8766"
+    volumes:
+      - label-designer-data:/app/saved_labels
+
+volumes:
+  label-designer-data:

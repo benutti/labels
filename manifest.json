@@ -1,0 +1,8 @@
+{
+  "name": "Vintage Label Studio",
+  "short_name": "Labels",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#d8d4c7",
+  "theme_color": "#b64a32"
+}

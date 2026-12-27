@@ -1,0 +1,7 @@
+.pytest_cache/
+__pycache__/
+*.pyc
+server.crt
+server.key
+preview*.png
+saved_labels/

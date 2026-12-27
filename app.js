@@ -4,7 +4,6 @@ const PRINTER_WIDTH = 384;
 const elements = {
   headerText: document.querySelector("#headerText"),
   bodyText: document.querySelector("#bodyText"),
-  bulletContext: document.querySelector("#bulletContext"),
   headerFontFamily: document.querySelector("#headerFontFamily"),
   headerFontSize: document.querySelector("#headerFontSize"),
   headerFontSizeOutput: document.querySelector("#headerFontSizeOutput"),
@@ -277,8 +276,10 @@ function renderLabel() {
   const bodySourceLines = elements.bodyText.value.split("\n").filter(line => line.trim());
   const bodyLines = [];
   for (const sourceLine of bodySourceLines) {
-    const prefix = elements.bulletContext.checked ? "• " : "";
-    const wrapped = wrapText(`${prefix}${sourceLine.trim()}`, bodyFont, maxWidth);
+    const trimmed = sourceLine.trim();
+    const prefix = trimmed.startsWith("- ") ? "• " : "";
+    const lineText = trimmed.startsWith("- ") ? trimmed.slice(2) : trimmed;
+    const wrapped = wrapText(`${prefix}${lineText}`, bodyFont, maxWidth);
     bodyLines.push(...wrapped);
   }
   const bodyLineHeight = bodySize * 1.25;
@@ -495,7 +496,6 @@ function saveSettings() {
   const state = {
     headerText: elements.headerText.value,
     bodyText: elements.bodyText.value,
-    bulletContext: elements.bulletContext.checked,
     headerFontFamily: elements.headerFontFamily.value,
     headerFontSize: elements.headerFontSize.value,
     bodyFontFamily: elements.bodyFontFamily.value,
@@ -553,9 +553,6 @@ function restoreSettings() {
     if (state[key] !== undefined && elements[elementName]) {
       elements[elementName].value = state[key];
     }
-  }
-  if (state.bulletContext !== undefined) {
-    elements.bulletContext.checked = state.bulletContext;
   }
   if (state.border) {
     const preset = document.querySelector(`input[name="border"][value="${state.border}"]`);
@@ -637,7 +634,7 @@ elements.borderSvgUpload.addEventListener("change", () => {
 });
 
 for (const element of [
-  elements.headerText, elements.bodyText, elements.bulletContext,
+  elements.headerText, elements.bodyText,
   elements.headerFontFamily, elements.headerFontSize, elements.bodyFontFamily,
   elements.bodyFontSize, elements.textAlign, elements.rotation,
   elements.labelWidth, elements.labelHeight, elements.borderWidth, elements.margin,

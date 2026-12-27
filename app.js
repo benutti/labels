@@ -571,25 +571,6 @@ function restoreSettings() {
       uploadedImageDataUrl = reader.result;
       renderLabel();
       refreshSavedLabels();
-
-      const tabButtons = document.querySelectorAll(".tab-button");
-      const tabPanels = document.querySelectorAll(".tab-panel");
-
-      function activateTab(name) {
-        tabButtons.forEach(button => {
-          button.classList.toggle("active", button.dataset.tab === name);
-        });
-        tabPanels.forEach(panel => {
-          panel.classList.toggle("active", panel.dataset.panel === name);
-        });
-        localStorage.setItem("vintage-label-studio-active-tab", name);
-      }
-
-      tabButtons.forEach(button => {
-        button.addEventListener("click", () => activateTab(button.dataset.tab));
-      });
-
-      activateTab(localStorage.getItem("vintage-label-studio-active-tab") || "content");
       saveSettings();
     };
     uploadedImageDataUrl = state.uploadedImageDataUrl;

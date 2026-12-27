@@ -20,14 +20,7 @@
         </div>
       </header>
 
-      <nav class="control-tabs" aria-label="Designer sections">
-        <button class="tab-button active" type="button" data-tab="content">Content</button>
-        <button class="tab-button" type="button" data-tab="style">Style</button>
-        <button class="tab-button" type="button" data-tab="border">Border</button>
-        <button class="tab-button" type="button" data-tab="output">Print</button>
-      </nav>
-
-      <section class="control-section tab-panel" data-panel="content">
+      <section class="control-section">
         <h2>Content</h2>
         <label for="headerText">Header text</label>
         <textarea id="headerText" rows="2">HANDMADE</textarea>
@@ -40,7 +33,7 @@ Est. New York</textarea>
         </label>
       </section>
 
-      <section class="control-section tab-panel" data-panel="content">
+      <section class="control-section">
         <h2>Image</h2>
         <label for="imageUpload">Upload an image or SVG</label>
         <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
@@ -58,7 +51,7 @@ Est. New York</textarea>
         </div>
       </section>
 
-      <section class="control-section two-column tab-panel" data-panel="style">
+      <section class="control-section two-column">
         <div>
           <label for="headerFontFamily">Header font</label>
           <select id="headerFontFamily">
@@ -91,7 +84,7 @@ Est. New York</textarea>
         </div>
       </section>
 
-      <section class="control-section two-column tab-panel" data-panel="style">
+      <section class="control-section two-column">
         <div>
           <label for="bodyFontFamily">Context font</label>
           <select id="bodyFontFamily">
@@ -120,7 +113,7 @@ Est. New York</textarea>
         </div>
       </section>
 
-      <section class="control-section two-column tab-panel" data-panel="style">
+      <section class="control-section two-column">
         <div>
           <label for="textAlign">Alignment</label>
           <select id="textAlign">
@@ -138,7 +131,7 @@ Est. New York</textarea>
         </div>
       </section>
 
-      <section class="control-section tab-panel" data-panel="style">
+      <section class="control-section">
         <h2>Label size</h2>
         <div class="two-column">
           <div>
@@ -158,7 +151,7 @@ Est. New York</textarea>
         </div>
       </section>
 
-      <section class="control-section tab-panel" data-panel="border">
+      <section class="control-section">
         <h2>Border</h2>
         <div class="border-grid">
           <label><input type="radio" name="border" value="none"> <span>None</span></label>
@@ -187,7 +180,7 @@ Est. New York</textarea>
         </div>
       </section>
 
-      <section class="control-section tab-panel" data-panel="output">
+      <section class="control-section">
         <h2>Printer</h2>
         <div class="two-column compact">
           <div>
@@ -216,7 +209,7 @@ Est. New York</textarea>
         </details>
       </section>
 
-      <section class="control-section tab-panel" data-panel="output">
+      <section class="control-section">
         <h2>Saved labels</h2>
         <label for="savedLabelName">Label name</label>
         <input id="savedLabelName" type="text" placeholder="New label">

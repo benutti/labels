@@ -360,10 +360,59 @@ function renderLabel() {
     elements.canvas.height = height;
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
+
     ctx.save();
     ctx.translate(width / 2, height / 2);
     ctx.rotate(Math.PI / 2);
-    ctx.drawImage(baseCanvas, -width / 2, -height / 2);
+    ctx.translate(-width / 2, -height / 2);
+    drawBorder(
+      selectedBorder(),
+      margin,
+      margin,
+      width - margin * 2,
+      height - margin * 2,
+      borderWeight
+    );
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(width / 2, height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.translate(-width / 2, -height / 2);
+
+    ctx.textAlign = elements.textAlign.value;
+    ctx.textBaseline = "middle";
+    ctx.font = headerFont;
+    let rotatedY = y;
+    for (const line of headerLines) {
+      ctx.fillText(line, left, rotatedY);
+      rotatedY += headerLineHeight;
+    }
+    ctx.font = bodyFont;
+    if (headerLines.length && bodyLines.length) {
+      rotatedY += bodySize * 0.15;
+    }
+    for (const line of bodyLines) {
+      ctx.fillText(line, left, rotatedY);
+      rotatedY += bodyLineHeight;
+    }
+
+    if (uploadedImage) {
+      const scale = Number(elements.imageScale.value) / 100;
+      const opacity = Number(elements.imageOpacity.value) / 100;
+      const targetWidth = width * scale;
+      const targetHeight = uploadedImage.height * targetWidth / uploadedImage.width;
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.drawImage(
+        uploadedImage,
+        width / 2 - targetWidth / 2,
+        height / 2 - targetHeight / 2,
+        targetWidth,
+        targetHeight
+      );
+      ctx.restore();
+    }
     ctx.restore();
   } else {
     elements.canvas.width = PRINTER_WIDTH;

@@ -125,6 +125,31 @@ function drawLeaf(cx, cy, length, angle) {
 svgBorders.ornate.onload = () => renderLabel();
 svgBorders.flourish.onload = () => renderLabel();
 
+function drawSvgNineSlice(source, x, y, width, height) {
+  if (!source || !source.complete || !source.naturalWidth || !source.naturalHeight) return;
+
+  const edge = 20;
+  const sourceX = Math.min(source.naturalWidth * 0.2, source.naturalWidth / 4);
+  const sourceY = Math.min(source.naturalHeight * 0.2, source.naturalHeight / 4);
+  const innerSourceWidth = Math.max(1, source.naturalWidth - sourceX * 2);
+  const innerSourceHeight = Math.max(1, source.naturalHeight - sourceY * 2);
+  const innerWidth = Math.max(0, width - edge * 2);
+  const innerHeight = Math.max(0, height - edge * 2);
+
+  ctx.drawImage(source, 0, 0, sourceX, sourceY, x, y, edge, edge);
+  ctx.drawImage(source, source.naturalWidth - sourceX, 0, sourceX, sourceY, x + width - edge, y, edge, edge);
+  ctx.drawImage(source, 0, source.naturalHeight - sourceY, sourceX, sourceY, x, y + height - edge, edge, edge);
+  ctx.drawImage(source, source.naturalWidth - sourceX, source.naturalHeight - sourceY, sourceX, sourceY,
+    x + width - edge, y + height - edge, edge, edge);
+
+  ctx.drawImage(source, sourceX, 0, innerSourceWidth, sourceY, x + edge, y, innerWidth, edge);
+  ctx.drawImage(source, sourceX, source.naturalHeight - sourceY, innerSourceWidth, sourceY,
+    x + edge, y + height - edge, innerWidth, edge);
+  ctx.drawImage(source, 0, sourceY, sourceX, innerSourceHeight, x, y + edge, edge, innerHeight);
+  ctx.drawImage(source, source.naturalWidth - sourceX, sourceY, sourceX, innerSourceHeight,
+    x + width - edge, y + edge, edge, innerHeight);
+}
+
 function drawBorder(style, x, y, width, height, weight) {
   ctx.save();
   ctx.strokeStyle = "#000";
@@ -220,17 +245,11 @@ function drawBorder(style, x, y, width, height, weight) {
       ctx.stroke();
     }
   } else if (style === "ornate-svg") {
-    if (svgBorders.ornate.complete && svgBorders.ornate.naturalWidth) {
-      ctx.drawImage(svgBorders.ornate, x, y, width, height);
-    }
+    drawSvgNineSlice(svgBorders.ornate, x, y, width, height);
   } else if (style === "flourish-svg") {
-    if (svgBorders.flourish.complete && svgBorders.flourish.naturalWidth) {
-      ctx.drawImage(svgBorders.flourish, x, y, width, height);
-    }
+    drawSvgNineSlice(svgBorders.flourish, x, y, width, height);
   } else if (style === "uploaded-svg") {
-    if (uploadedBorderSvg) {
-      ctx.drawImage(uploadedBorderSvg, x, y, width, height);
-    }
+    drawSvgNineSlice(uploadedBorderSvg, x, y, width, height);
   }
   ctx.restore();
 }
@@ -337,21 +356,15 @@ function renderLabel() {
 
   ctx = displayContext;
   if (elements.rotation.value === "90") {
-    const rotatedCanvas = document.createElement("canvas");
-    rotatedCanvas.width = height;
-    rotatedCanvas.height = width;
-    const rotatedContext = rotatedCanvas.getContext("2d");
-    rotatedContext.fillStyle = "#fff";
-    rotatedContext.fillRect(0, 0, height, width);
-    rotatedContext.translate(height / 2, width / 2);
-    rotatedContext.rotate(-Math.PI / 2);
-    rotatedContext.drawImage(baseCanvas, -width / 2, -height / 2);
-
     elements.canvas.width = width;
     elements.canvas.height = height;
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
-    ctx.drawImage(rotatedCanvas, 0, 0, rotatedCanvas.width, rotatedCanvas.height, 0, 0, width, height);
+    ctx.save();
+    ctx.translate(width / 2, height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(baseCanvas, -width / 2, -height / 2);
+    ctx.restore();
   } else {
     elements.canvas.width = PRINTER_WIDTH;
     elements.canvas.height = height;

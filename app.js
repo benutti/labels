@@ -565,8 +565,33 @@ function packet(command, payload = new Uint8Array([0])) {
   return data;
 }
 
+function buildPrintCanvas() {
+  const printCanvas = document.createElement("canvas");
+  printCanvas.width = elements.rotation.value === "90" ? elements.canvas.height : PRINTER_WIDTH;
+  printCanvas.height = elements.rotation.value === "90" ? elements.canvas.width : elements.canvas.height;
+  const printContext = printCanvas.getContext("2d");
+  printContext.fillStyle = "#fff";
+  printContext.fillRect(0, 0, printCanvas.width, printCanvas.height);
+
+  if (elements.rotation.value === "90") {
+    printContext.save();
+    printContext.translate(printCanvas.width / 2, printCanvas.height / 2);
+    printContext.rotate(-Math.PI / 2);
+    printContext.drawImage(
+      elements.canvas,
+      -elements.canvas.width / 2,
+      -elements.canvas.height / 2
+    );
+    printContext.restore();
+  } else {
+    printContext.drawImage(elements.canvas, 0, 0);
+  }
+  return printCanvas;
+}
+
 function canvasToMono(canvas) {
-  const image = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const canvasContext = canvas.getContext("2d");
+  const image = canvasContext.getImageData(0, 0, canvas.width, canvas.height).data;
   const rows = new Uint8Array(canvas.height * (canvas.width / 8));
   const threshold = Number(elements.printThreshold.value);
   for (let y = 0; y < canvas.height; y++) {
@@ -605,13 +630,14 @@ async function printLabel() {
     await writeControl(0xA2, new Uint8Array([Number(elements.printerIntensity.value)]));
     await writeControl(0xA1, new Uint8Array([0]));
 
-    const lines = elements.canvas.height;
+    const printCanvas = buildPrintCanvas();
+    const lines = printCanvas.height;
     const request = new Uint8Array([
       lines & 0xff, (lines >> 8) & 0xff, 0x30, 0x00
     ]);
     await writeControl(0xA9, request);
 
-    const rows = canvasToMono(elements.canvas);
+    const rows = canvasToMono(printCanvas);
     const mtu = bluetoothDevice.gatt.device?.mtu || 185;
     const chunkSize = Math.max(20, Math.min(182, mtu - 3));
     for (let offset = 0; offset < rows.length; offset += chunkSize) {
@@ -634,7 +660,7 @@ async function printLabel() {
 function downloadPreview() {
   const link = document.createElement("a");
   link.download = "vintage-label.png";
-  link.href = elements.canvas.toDataURL("image/png");
+  link.href = buildPrintCanvas().toDataURL("image/png");
   link.click();
 }
 

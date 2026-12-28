@@ -412,6 +412,34 @@ function renderLabel() {
     ctx.drawImage(baseCanvas, -width / 2, -height / 2);
     ctx.restore();
 
+    ctx.save();
+    ctx.fillStyle = "#000";
+    ctx.textAlign = elements.textAlign.value;
+    ctx.textBaseline = "middle";
+
+    const previewTextLeft = elements.textAlign.value === "left"
+      ? margin + borderWeight * 2
+      : elements.textAlign.value === "right"
+        ? elements.canvas.width - margin - borderWeight * 2
+        : elements.canvas.width / 2;
+    const previewTextTop = (elements.canvas.height - contentHeight) / 2 + headerSize * 0.45;
+    let previewY = previewTextTop;
+
+    ctx.font = headerFont;
+    for (const line of headerLines) {
+      ctx.fillText(line, previewTextLeft, previewY);
+      previewY += headerLineHeight;
+    }
+    if (headerLines.length && bodyLines.length) {
+      previewY += bodySize * 0.15;
+    }
+    ctx.font = bodyFont;
+    for (const line of bodyLines) {
+      ctx.fillText(line, previewTextLeft, previewY);
+      previewY += bodyLineHeight;
+    }
+    ctx.restore();
+
     if (uploadedImage) {
       const scale = Number(elements.imageScale.value) / 100;
       const opacity = Number(elements.imageOpacity.value) / 100;

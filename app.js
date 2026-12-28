@@ -55,10 +55,12 @@ let uploadedBorderSvgDataUrl = null;
 const STORAGE_KEY = "vintage-label-studio-settings";
 const svgBorders = {
   ornate: new Image(),
-  flourish: new Image()
+  flourish: new Image(),
+  curly: new Image()
 };
 svgBorders.ornate.src = "/assets/drawing-frame.svg";
 svgBorders.flourish.src = "/assets/1466.svg";
+svgBorders.curly.src = "/assets/curly.svg";
 
 function selectedBorder() {
   return document.querySelector('input[name="border"]:checked').value;
@@ -124,6 +126,7 @@ function drawLeaf(cx, cy, length, angle) {
 
 svgBorders.ornate.onload = () => renderLabel();
 svgBorders.flourish.onload = () => renderLabel();
+svgBorders.curly.onload = () => renderLabel();
 
 function drawSvgNineSlice(source, x, y, width, height) {
   if (!source || !source.complete || !source.naturalWidth || !source.naturalHeight) return;
@@ -266,6 +269,10 @@ function drawBorder(style, x, y, width, height, weight) {
     drawSvgNineSlice(svgBorders.ornate, x, y, width, height);
   } else if (style === "flourish-svg") {
     drawSvgNineSlice(svgBorders.flourish, x, y, width, height);
+  } else if (style === "curly-svg") {
+    if (svgBorders.curly.complete && svgBorders.curly.naturalWidth) {
+      ctx.drawImage(svgBorders.curly, x, y, width, height);
+    }
   } else if (style === "uploaded-svg") {
     drawSvgNineSlice(uploadedBorderSvg, x, y, width, height);
   }

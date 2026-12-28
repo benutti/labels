@@ -317,7 +317,8 @@ function renderLabel() {
   const contentHeight =
     headerLines.length * headerLineHeight +
     (bodyLines.length ? bodyLineHeight * bodyLines.length + bodySize * 0.6 : 0);
-  let y = height / 2 - contentHeight / 2 + headerSize * 0.45;
+  const yStart = height / 2 - contentHeight / 2 + headerSize * 0.45;
+  let y = yStart;
 
   ctx.font = headerFont;
   for (const line of headerLines) {
@@ -360,11 +361,6 @@ function renderLabel() {
     elements.canvas.height = height;
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
-
-    ctx.save();
-    ctx.translate(width / 2, height / 2);
-    ctx.rotate(Math.PI / 2);
-    ctx.translate(-width / 2, -height / 2);
     drawBorder(
       selectedBorder(),
       margin,
@@ -373,29 +369,47 @@ function renderLabel() {
       height - margin * 2,
       borderWeight
     );
-    ctx.restore();
 
-    ctx.save();
-    ctx.translate(width / 2, height / 2);
-    ctx.rotate(Math.PI / 2);
-    ctx.translate(-width / 2, -height / 2);
+    const textCanvas = document.createElement("canvas");
+    textCanvas.width = Math.max(1, Math.ceil(maxWidth));
+    textCanvas.height = Math.max(1, Math.ceil(contentHeight));
+    const textContext = textCanvas.getContext("2d");
+    textContext.fillStyle = "#000";
+    textContext.textAlign = elements.textAlign.value;
+    textContext.textBaseline = "middle";
 
-    ctx.textAlign = elements.textAlign.value;
-    ctx.textBaseline = "middle";
-    ctx.font = headerFont;
-    let rotatedY = y;
+    const textLeft = elements.textAlign.value === "left"
+      ? 0
+      : elements.textAlign.value === "right"
+        ? textCanvas.width
+        : textCanvas.width / 2;
+    let textY = headerSize * 0.45;
+    textContext.font = headerFont;
     for (const line of headerLines) {
-      ctx.fillText(line, left, rotatedY);
-      rotatedY += headerLineHeight;
+      textContext.fillText(line, textLeft, textY);
+      textY += headerLineHeight;
     }
-    ctx.font = bodyFont;
     if (headerLines.length && bodyLines.length) {
-      rotatedY += bodySize * 0.15;
+      textY += bodySize * 0.15;
     }
+    textContext.font = bodyFont;
     for (const line of bodyLines) {
-      ctx.fillText(line, left, rotatedY);
-      rotatedY += bodyLineHeight;
+      textContext.fillText(line, textLeft, textY);
+      textY += bodyLineHeight;
     }
+
+    const rotatedText = document.createElement("canvas");
+    rotatedText.width = textCanvas.height;
+    rotatedText.height = textCanvas.width;
+    const rotatedTextContext = rotatedText.getContext("2d");
+    rotatedTextContext.translate(rotatedText.width / 2, rotatedText.height / 2);
+    rotatedTextContext.rotate(Math.PI / 2);
+    rotatedTextContext.drawImage(textCanvas, -textCanvas.width / 2, -textCanvas.height / 2);
+    ctx.drawImage(
+      rotatedText,
+      (width - rotatedText.width) / 2,
+      (height - rotatedText.height) / 2
+    );
 
     if (uploadedImage) {
       const scale = Number(elements.imageScale.value) / 100;
@@ -413,7 +427,6 @@ function renderLabel() {
       );
       ctx.restore();
     }
-    ctx.restore();
   } else {
     elements.canvas.width = PRINTER_WIDTH;
     elements.canvas.height = height;

@@ -13,6 +13,8 @@ const elements = {
   bodyFontSizeOutput: document.querySelector("#bodyFontSizeOutput"),
   headerBold: document.querySelector("#headerBold"),
   bodyBold: document.querySelector("#bodyBold"),
+  headerItalic: document.querySelector("#headerItalic"),
+  bodyItalic: document.querySelector("#bodyItalic"),
   headerLineHeight: document.querySelector("#headerLineHeight"),
   headerLineHeightOutput: document.querySelector("#headerLineHeightOutput"),
   bodyLineHeight: document.querySelector("#bodyLineHeight"),
@@ -333,11 +335,15 @@ function renderLabel() {
       : width / 2;
   const maxWidth = width - margin * 4 - borderWeight * 4;
   const headerSize = Number(elements.headerFontSize.value);
-  const headerFont = `${elements.headerBold.checked ? "700 " : ""}${headerSize}px ${elements.headerFontFamily.value}`;
+  const headerWeight = elements.headerBold.classList.contains("active") ? "700 " : "";
+  const headerStyle = elements.headerItalic.classList.contains("active") ? "italic " : "";
+  const headerFont = `${headerStyle}${headerWeight}${headerSize}px ${elements.headerFontFamily.value}`;
   const headerLines = wrapText(elements.headerText.value, headerFont, maxWidth);
   const headerLineHeight = headerSize * (Number(elements.headerLineHeight.value) / 100);
   const bodySize = Number(elements.bodyFontSize.value);
-  const bodyFont = `${elements.bodyBold.checked ? "700 " : ""}${bodySize}px ${elements.bodyFontFamily.value}`;
+  const bodyWeight = elements.bodyBold.classList.contains("active") ? "700 " : "";
+  const bodyStyle = elements.bodyItalic.classList.contains("active") ? "italic " : "";
+  const bodyFont = `${bodyStyle}${bodyWeight}${bodySize}px ${elements.bodyFontFamily.value}`;
   const bodySourceLines = elements.bodyText.value.split("\n").filter(line => line.trim());
   const bodyLines = [];
   for (const sourceLine of bodySourceLines) {
@@ -641,11 +647,13 @@ function saveSettings() {
     bulletStyle: elements.bulletStyle.value,
     headerFontFamily: elements.headerFontFamily.value,
     headerFontSize: elements.headerFontSize.value,
-    headerBold: elements.headerBold.checked,
+    headerBold: elements.headerBold.classList.contains("active"),
+    headerItalic: elements.headerItalic.classList.contains("active"),
     headerLineHeight: elements.headerLineHeight.value,
     bodyFontFamily: elements.bodyFontFamily.value,
     bodyFontSize: elements.bodyFontSize.value,
-    bodyBold: elements.bodyBold.checked,
+    bodyBold: elements.bodyBold.classList.contains("active"),
+    bodyItalic: elements.bodyItalic.classList.contains("active"),
     bodyLineHeight: elements.bodyLineHeight.value,
     textAlign: elements.textAlign.value,
     rotation: elements.rotation.value,
@@ -685,10 +693,12 @@ function restoreSettings() {
     ["headerFontFamily", "headerFontFamily"],
     ["headerFontSize", "headerFontSize"],
     ["headerBold", "headerBold"],
+    ["headerItalic", "headerItalic"],
     ["headerLineHeight", "headerLineHeight"],
     ["bodyFontFamily", "bodyFontFamily"],
     ["bodyFontSize", "bodyFontSize"],
     ["bodyBold", "bodyBold"],
+    ["bodyItalic", "bodyItalic"],
     ["bodyLineHeight", "bodyLineHeight"],
     ["textAlign", "textAlign"],
     ["rotation", "rotation"],
@@ -703,8 +713,9 @@ function restoreSettings() {
   ];
   for (const [key, elementName] of fields) {
     if (state[key] !== undefined && elements[elementName]) {
-      if (elements[elementName].type === "checkbox") {
-        elements[elementName].checked = Boolean(state[key]);
+      if (elements[elementName].classList?.contains("format-button")) {
+        elements[elementName].classList.toggle("active", Boolean(state[key]));
+        elements[elementName].setAttribute("aria-pressed", String(Boolean(state[key])));
       } else {
         elements[elementName].value = state[key];
       }
@@ -716,6 +727,9 @@ function restoreSettings() {
       document.querySelectorAll('input[name="border"]').forEach(radio => { radio.checked = false; });
       preset.checked = true;
     }
+    document.querySelectorAll(".align-button").forEach(button => {
+      button.classList.toggle("active", button.dataset.align === elements.textAlign.value);
+    });
   }
   if (state.uploadedImageDataUrl) {
     const image = new Image();
@@ -792,8 +806,8 @@ elements.borderSvgUpload.addEventListener("change", () => {
 
 for (const element of [
   elements.headerText, elements.bodyText, elements.bulletStyle,
-  elements.headerFontFamily, elements.headerFontSize, elements.headerBold, elements.bodyFontFamily,
-  elements.bodyFontSize, elements.bodyBold, elements.headerLineHeight, elements.bodyLineHeight,
+  elements.headerFontFamily, elements.headerFontSize, elements.bodyFontFamily,
+  elements.bodyFontSize, elements.headerLineHeight, elements.bodyLineHeight,
   elements.textAlign, elements.rotation,
   elements.labelWidth, elements.labelHeight, elements.borderWidth, elements.margin,
   elements.imageScale, elements.imageOpacity, elements.printerIntensity, elements.printThreshold
@@ -817,6 +831,27 @@ for (const radio of document.querySelectorAll('input[name="border"]')) {
     if (controls) {
       controls.scrollTop = panelScroll;
     }
+  });
+}
+
+for (const button of [elements.headerBold, elements.headerItalic, elements.bodyBold, elements.bodyItalic]) {
+  button.addEventListener("click", () => {
+    const active = !button.classList.contains("active");
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+    renderLabel();
+    saveSettings();
+  });
+}
+
+for (const button of document.querySelectorAll(".align-button")) {
+  button.addEventListener("click", () => {
+    elements.textAlign.value = button.dataset.align;
+    document.querySelectorAll(".align-button").forEach(option => {
+      option.classList.toggle("active", option.dataset.align === button.dataset.align);
+    });
+    renderLabel();
+    saveSettings();
   });
 }
 

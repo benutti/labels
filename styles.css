@@ -117,6 +117,33 @@ label {
 
 .check-label input { accent-color: var(--red); }
 
+.format-toolbar,
+.align-toolbar {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.format-button,
+.align-button {
+  width: 38px;
+  height: 34px;
+  border: 1px solid #d7d9dc;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.format-button.active,
+.align-button.active {
+  border-color: var(--red);
+  background: var(--accent-soft);
+  color: #803720;
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
 textarea,
 select,
 input[type="range"] {

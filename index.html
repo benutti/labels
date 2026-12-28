@@ -104,16 +104,17 @@ Est. New York</textarea>
             <option value="'Freestyle Script', cursive">Freestyle Script</option>
             <option value="'French Script MT', cursive">French Script</option>
             <option value="'Edwardian Script ITC', cursive">Edwardian Script</option>
+            <option value="'Monotype Corsiva', 'Segoe Script', cursive">Monotype Corsiva</option>
           </select>
         </div>
         <div>
           <label for="headerFontSize">Header size</label>
           <input id="headerFontSize" type="range" min="16" max="72" value="42">
           <output id="headerFontSizeOutput">42 px</output>
-          <label class="check-label">
-            <input id="headerBold" type="checkbox">
-            <span>Bold header</span>
-          </label>
+          <div class="format-toolbar" aria-label="Header formatting">
+            <button id="headerBold" type="button" class="format-button" aria-pressed="false"><b>B</b></button>
+            <button id="headerItalic" type="button" class="format-button" aria-pressed="false"><i>I</i></button>
+          </div>
         </div>
       </section>
       <section class="control-section two-column">
@@ -149,27 +150,29 @@ Est. New York</textarea>
             <option value="'Freestyle Script', cursive">Freestyle Script</option>
             <option value="'French Script MT', cursive">French Script</option>
             <option value="'Edwardian Script ITC', cursive">Edwardian Script</option>
+            <option value="'Monotype Corsiva', 'Segoe Script', cursive">Monotype Corsiva</option>
           </select>
         </div>
         <div>
           <label for="bodyFontSize">Context size</label>
           <input id="bodyFontSize" type="range" min="10" max="48" value="24">
           <output id="bodyFontSizeOutput">24 px</output>
-          <label class="check-label">
-            <input id="bodyBold" type="checkbox">
-            <span>Bold context</span>
-          </label>
+          <div class="format-toolbar" aria-label="Context formatting">
+            <button id="bodyBold" type="button" class="format-button" aria-pressed="false"><b>B</b></button>
+            <button id="bodyItalic" type="button" class="format-button" aria-pressed="false"><i>I</i></button>
+          </div>
         </div>
       </section>
 
       <section class="control-section two-column">
         <div>
           <label for="textAlign">Alignment</label>
-          <select id="textAlign">
-            <option value="left">Left</option>
-            <option value="center" selected>Center</option>
-            <option value="right">Right</option>
-          </select>
+          <input id="textAlign" type="hidden" value="center">
+          <div class="align-toolbar" aria-label="Text alignment">
+            <button type="button" class="align-button" data-align="left" title="Align left">&#x2630;</button>
+            <button type="button" class="align-button active" data-align="center" title="Align center">&#x2501;</button>
+            <button type="button" class="align-button" data-align="right" title="Align right">&#x2630;</button>
+          </div>
         </div>
         <div>
           <label for="rotation">Rotate</label>

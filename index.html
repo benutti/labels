@@ -24,9 +24,89 @@
         <h2>Content</h2>
         <label for="headerText">Header text</label>
         <textarea id="headerText" rows="2">HANDMADE</textarea>
+        <div class="text-format-panel">
+          <div class="two-column">
+            <div>
+              <label for="headerFontFamily">Header font</label>
+              <select id="headerFontFamily">
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="'Courier New', monospace" selected>Courier New</option>
+                <option value="Impact, sans-serif">Impact</option>
+                <option value="'Palatino Linotype', serif">Palatino</option>
+                <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                <option value="'Baskerville', 'Times New Roman', serif">Baskerville</option>
+                <option value="'Book Antiqua', Palatino, serif">Book Antiqua</option>
+                <option value="cursive">Handwritten</option>
+                <option value="'Brush Script MT', cursive">Brush Script</option>
+                <option value="'Copperplate Gothic Light', 'Times New Roman', serif">Copperplate</option>
+                <option value="'Lucida Blackletter', 'Times New Roman', serif">Gothic</option>
+                <option value="'Segoe Script', cursive">Segoe Script</option>
+                <option value="'Segoe Print', cursive">Segoe Print</option>
+                <option value="'Lucida Handwriting', cursive">Lucida Handwriting</option>
+                <option value="'Gabriola', cursive">Gabriola</option>
+                <option value="'Mistral', cursive">Mistral</option>
+                <option value="'Freestyle Script', cursive">Freestyle Script</option>
+                <option value="'French Script MT', cursive">French Script</option>
+                <option value="'Edwardian Script ITC', cursive">Edwardian Script</option>
+                <option value="'Monotype Corsiva', 'Segoe Script', cursive">Monotype Corsiva</option>
+              </select>
+            </div>
+            <div>
+              <label for="headerFontSize">Header size</label>
+              <input id="headerFontSize" type="range" min="16" max="72" value="42">
+              <output id="headerFontSizeOutput">42 px</output>
+              <div class="format-toolbar" aria-label="Header formatting">
+                <button id="headerBold" type="button" class="format-button" aria-pressed="false"><b>B</b></button>
+                <button id="headerItalic" type="button" class="format-button" aria-pressed="false"><i>I</i></button>
+              </div>
+            </div>
+          </div>
+          <label for="headerLineHeight">Header line spacing</label>
+          <input id="headerLineHeight" type="range" min="80" max="200" value="118">
+          <output id="headerLineHeightOutput">118%</output>
+        </div>
         <label for="bodyText" class="later-label">Context text</label>
         <textarea id="bodyText" rows="4">ARCHIVE 1958
 Est. New York</textarea>
+        <div class="text-format-panel">
+          <div class="two-column">
+            <div>
+              <label for="bodyFontFamily">Context font</label>
+              <select id="bodyFontFamily">
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="'Courier New', monospace" selected>Courier New</option>
+                <option value="'Baskerville', 'Times New Roman', serif">Baskerville</option>
+                <option value="'Book Antiqua', Palatino, serif">Book Antiqua</option>
+                <option value="cursive">Handwritten</option>
+                <option value="'Brush Script MT', cursive">Brush Script</option>
+                <option value="'Copperplate Gothic Light', 'Times New Roman', serif">Copperplate</option>
+                <option value="'Segoe Script', cursive">Segoe Script</option>
+                <option value="'Segoe Print', cursive">Segoe Print</option>
+                <option value="'Lucida Handwriting', cursive">Lucida Handwriting</option>
+                <option value="'Gabriola', cursive">Gabriola</option>
+                <option value="'Mistral', cursive">Mistral</option>
+                <option value="'Freestyle Script', cursive">Freestyle Script</option>
+                <option value="'French Script MT', cursive">French Script</option>
+                <option value="'Edwardian Script ITC', cursive">Edwardian Script</option>
+                <option value="'Monotype Corsiva', 'Segoe Script', cursive">Monotype Corsiva</option>
+              </select>
+            </div>
+            <div>
+              <label for="bodyFontSize">Context size</label>
+              <input id="bodyFontSize" type="range" min="10" max="48" value="24">
+              <output id="bodyFontSizeOutput">24 px</output>
+              <div class="format-toolbar" aria-label="Context formatting">
+                <button id="bodyBold" type="button" class="format-button" aria-pressed="false"><b>B</b></button>
+                <button id="bodyItalic" type="button" class="format-button" aria-pressed="false"><i>I</i></button>
+              </div>
+            </div>
+          </div>
+          <label for="bodyLineHeight">Context line spacing</label>
+          <input id="bodyLineHeight" type="range" min="80" max="200" value="125">
+          <output id="bodyLineHeightOutput">125%</output>
+        </div>
         <div class="two-column compact">
           <div>
             <label for="bulletStyle">Bullet style</label>
@@ -80,89 +160,7 @@ Est. New York</textarea>
         </div>
       </section>
 
-      <section class="control-section two-column">
-        <div>
-          <label for="headerFontFamily">Header font</label>
-          <select id="headerFontFamily">
-            <option value="Georgia, serif">Georgia</option>
-            <option value="'Times New Roman', serif">Times New Roman</option>
-            <option value="'Courier New', monospace" selected>Courier New</option>
-            <option value="Impact, sans-serif">Impact</option>
-            <option value="'Palatino Linotype', serif">Palatino</option>
-            <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
-            <option value="'Baskerville', 'Times New Roman', serif">Baskerville</option>
-            <option value="'Book Antiqua', Palatino, serif">Book Antiqua</option>
-            <option value="cursive">Handwritten</option>
-            <option value="'Brush Script MT', cursive">Brush Script</option>
-            <option value="'Copperplate Gothic Light', 'Times New Roman', serif">Copperplate</option>
-            <option value="'Lucida Blackletter', 'Times New Roman', serif">Gothic</option>
-            <option value="'Segoe Script', cursive">Segoe Script</option>
-            <option value="'Segoe Print', cursive">Segoe Print</option>
-            <option value="'Lucida Handwriting', cursive">Lucida Handwriting</option>
-            <option value="'Gabriola', cursive">Gabriola</option>
-            <option value="'Mistral', cursive">Mistral</option>
-            <option value="'Freestyle Script', cursive">Freestyle Script</option>
-            <option value="'French Script MT', cursive">French Script</option>
-            <option value="'Edwardian Script ITC', cursive">Edwardian Script</option>
-            <option value="'Monotype Corsiva', 'Segoe Script', cursive">Monotype Corsiva</option>
-          </select>
-        </div>
-        <div>
-          <label for="headerFontSize">Header size</label>
-          <input id="headerFontSize" type="range" min="16" max="72" value="42">
-          <output id="headerFontSizeOutput">42 px</output>
-          <div class="format-toolbar" aria-label="Header formatting">
-            <button id="headerBold" type="button" class="format-button" aria-pressed="false"><b>B</b></button>
-            <button id="headerItalic" type="button" class="format-button" aria-pressed="false"><i>I</i></button>
-          </div>
-        </div>
-      </section>
-      <section class="control-section two-column">
-        <div>
-          <label for="headerLineHeight">Header line spacing</label>
-          <input id="headerLineHeight" type="range" min="80" max="200" value="118">
-          <output id="headerLineHeightOutput">118%</output>
-        </div>
-        <div>
-          <label for="bodyLineHeight">Context line spacing</label>
-          <input id="bodyLineHeight" type="range" min="80" max="200" value="125">
-          <output id="bodyLineHeightOutput">125%</output>
-        </div>
-      </section>
 
-      <section class="control-section two-column">
-        <div>
-          <label for="bodyFontFamily">Context font</label>
-          <select id="bodyFontFamily">
-            <option value="Georgia, serif">Georgia</option>
-            <option value="'Times New Roman', serif">Times New Roman</option>
-            <option value="'Courier New', monospace" selected>Courier New</option>
-            <option value="'Baskerville', 'Times New Roman', serif">Baskerville</option>
-            <option value="'Book Antiqua', Palatino, serif">Book Antiqua</option>
-            <option value="cursive">Handwritten</option>
-            <option value="'Brush Script MT', cursive">Brush Script</option>
-            <option value="'Copperplate Gothic Light', 'Times New Roman', serif">Copperplate</option>
-            <option value="'Segoe Script', cursive">Segoe Script</option>
-            <option value="'Segoe Print', cursive">Segoe Print</option>
-            <option value="'Lucida Handwriting', cursive">Lucida Handwriting</option>
-            <option value="'Gabriola', cursive">Gabriola</option>
-            <option value="'Mistral', cursive">Mistral</option>
-            <option value="'Freestyle Script', cursive">Freestyle Script</option>
-            <option value="'French Script MT', cursive">French Script</option>
-            <option value="'Edwardian Script ITC', cursive">Edwardian Script</option>
-            <option value="'Monotype Corsiva', 'Segoe Script', cursive">Monotype Corsiva</option>
-          </select>
-        </div>
-        <div>
-          <label for="bodyFontSize">Context size</label>
-          <input id="bodyFontSize" type="range" min="10" max="48" value="24">
-          <output id="bodyFontSizeOutput">24 px</output>
-          <div class="format-toolbar" aria-label="Context formatting">
-            <button id="bodyBold" type="button" class="format-button" aria-pressed="false"><b>B</b></button>
-            <button id="bodyItalic" type="button" class="format-button" aria-pressed="false"><i>I</i></button>
-          </div>
-        </div>
-      </section>
 
       <section class="control-section two-column">
         <div>

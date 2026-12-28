@@ -333,7 +333,10 @@ function renderLabel() {
     : elements.textAlign.value === "right"
       ? width - margin - borderWeight * 2
       : width / 2;
-  const maxWidth = width - margin * 4 - borderWeight * 4;
+  const rotated = elements.rotation.value === "90";
+  const layoutWidth = rotated ? height : width;
+  const layoutHeight = rotated ? width : height;
+  const maxWidth = layoutWidth - margin * 4 - borderWeight * 4;
   const headerSize = Number(elements.headerFontSize.value);
   const headerWeight = elements.headerBold.classList.contains("active") ? "700 " : "";
   const headerStyle = elements.headerItalic.classList.contains("active") ? "italic " : "";
@@ -359,7 +362,7 @@ function renderLabel() {
   const contentHeight =
     headerLines.length * headerLineHeight +
     (bodyLines.length ? bodyLineHeight * bodyLines.length + bodySize * 0.6 : 0);
-  const yStart = height / 2 - contentHeight / 2 + headerSize * 0.45;
+  const yStart = layoutHeight / 2 - contentHeight / 2 + headerSize * 0.45;
   let y = yStart;
 
   ctx.font = headerFont;
@@ -399,67 +402,15 @@ function renderLabel() {
 
   ctx = displayContext;
   if (elements.rotation.value === "90") {
-    elements.canvas.width = width;
-    elements.canvas.height = height;
+    elements.canvas.width = height;
+    elements.canvas.height = width;
     ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, width, height);
-    drawBorder(
-      selectedBorder(),
-      margin,
-      margin,
-      width - margin * 2,
-      height - margin * 2,
-      borderWeight
-    );
-
-    const textCanvas = document.createElement("canvas");
-    const rotatedWidth = width;
-    const rotatedHeight = Number(elements.labelHeight.value) * DOTS_PER_MM;
-    textCanvas.width = Math.max(1, Math.ceil(rotatedWidth - margin * 2));
-    textCanvas.height = Math.max(1, Math.ceil(contentHeight));
-    const textContext = textCanvas.getContext("2d");
-    textContext.fillStyle = "#000";
-    textContext.textAlign = elements.textAlign.value;
-    textContext.textBaseline = "middle";
-
-    const textLeft = elements.textAlign.value === "left"
-      ? 0
-      : elements.textAlign.value === "right"
-        ? textCanvas.width
-        : textCanvas.width / 2;
-    let textY = headerSize * 0.45;
-    textContext.font = headerFont;
-    for (const line of headerLines) {
-      textContext.fillText(line, textLeft, textY);
-      textY += headerLineHeight;
-    }
-    if (headerLines.length && bodyLines.length) {
-      textY += bodySize * 0.15;
-    }
-    textContext.font = bodyFont;
-    for (const line of bodyLines) {
-      textContext.fillText(line, textLeft, textY);
-      textY += bodyLineHeight;
-    }
-
-    const rotatedText = document.createElement("canvas");
-    rotatedText.width = textCanvas.height;
-    rotatedText.height = textCanvas.width;
-    const rotatedTextContext = rotatedText.getContext("2d");
-    rotatedTextContext.fillStyle = "#fff";
-    rotatedTextContext.fillRect(0, 0, rotatedText.width, rotatedText.height);
-    rotatedTextContext.translate(rotatedText.width / 2, rotatedText.height / 2);
-    rotatedTextContext.rotate(Math.PI / 2);
-    rotatedTextContext.drawImage(textCanvas, -textCanvas.width / 2, -textCanvas.height / 2);
-    ctx.drawImage(
-      rotatedText,
-      elements.textAlign.value === "left"
-        ? margin + borderWeight * 2
-        : elements.textAlign.value === "right"
-          ? width - margin - borderWeight * 2 - rotatedText.width
-          : (width - rotatedText.width) / 2,
-      (height - rotatedText.height) / 2
-    );
+    ctx.fillRect(0, 0, elements.canvas.width, elements.canvas.height);
+    ctx.save();
+    ctx.translate(elements.canvas.width / 2, elements.canvas.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(baseCanvas, -width / 2, -height / 2);
+    ctx.restore();
 
     if (uploadedImage) {
       const scale = Number(elements.imageScale.value) / 100;

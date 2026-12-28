@@ -161,6 +161,24 @@ function drawBorder(style, x, y, width, height, weight) {
   } else if (style === "double") {
     ctx.strokeRect(x, y, width, height);
     ctx.strokeRect(x + weight * 2, y + weight * 2, width - weight * 4, height - weight * 4);
+  } else if (style === "cartouche") {
+    const cut = Math.min(width * 0.12, height * 0.14, 24);
+    ctx.beginPath();
+    ctx.moveTo(x + cut, y);
+    ctx.lineTo(x + width - cut, y);
+    ctx.quadraticCurveTo(x + width - cut * 0.45, y, x + width - cut * 0.45, y + cut * 0.55);
+    ctx.lineTo(x + width, y + cut * 0.55);
+    ctx.lineTo(x + width, y + height - cut * 0.55);
+    ctx.lineTo(x + width - cut * 0.45, y + height - cut * 0.55);
+    ctx.quadraticCurveTo(x + width - cut * 0.45, y + height, x + width - cut, y + height);
+    ctx.lineTo(x + cut, y + height);
+    ctx.quadraticCurveTo(x + cut * 0.45, y + height, x + cut * 0.45, y + height - cut * 0.55);
+    ctx.lineTo(x, y + height - cut * 0.55);
+    ctx.lineTo(x, y + cut * 0.55);
+    ctx.lineTo(x + cut * 0.45, y + cut * 0.55);
+    ctx.quadraticCurveTo(x + cut * 0.45, y, x + cut, y);
+    ctx.closePath();
+    ctx.stroke();
   } else if (style === "corners") {
     const length = Math.min(width, height) * 0.22;
     ctx.beginPath();
@@ -402,6 +420,8 @@ function renderLabel() {
     rotatedText.width = textCanvas.height;
     rotatedText.height = textCanvas.width;
     const rotatedTextContext = rotatedText.getContext("2d");
+    rotatedTextContext.fillStyle = "#fff";
+    rotatedTextContext.fillRect(0, 0, rotatedText.width, rotatedText.height);
     rotatedTextContext.translate(rotatedText.width / 2, rotatedText.height / 2);
     rotatedTextContext.rotate(Math.PI / 2);
     rotatedTextContext.drawImage(textCanvas, -textCanvas.width / 2, -textCanvas.height / 2);

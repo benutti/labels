@@ -365,6 +365,29 @@ output {
     border-right: 0;
     border-top: 1px solid var(--line);
     background: #fff;
+    scroll-behavior: auto;
+    overflow-anchor: none;
+  }
+
+  .controls input,
+  .controls select,
+  .controls button,
+  .controls textarea {
+    scroll-margin: 0;
+    scroll-padding: 0;
+  }
+
+  .border-grid input {
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .controls *,
+  .border-grid label,
+  .border-grid span {
+    touch-action: manipulation;
   }
 
   .brand {

@@ -11,6 +11,10 @@ const elements = {
   bodyFontFamily: document.querySelector("#bodyFontFamily"),
   bodyFontSize: document.querySelector("#bodyFontSize"),
   bodyFontSizeOutput: document.querySelector("#bodyFontSizeOutput"),
+  headerLineHeight: document.querySelector("#headerLineHeight"),
+  headerLineHeightOutput: document.querySelector("#headerLineHeightOutput"),
+  bodyLineHeight: document.querySelector("#bodyLineHeight"),
+  bodyLineHeightOutput: document.querySelector("#bodyLineHeightOutput"),
   imageUpload: document.querySelector("#imageUpload"),
   imageScale: document.querySelector("#imageScale"),
   imageScaleOutput: document.querySelector("#imageScaleOutput"),
@@ -296,6 +300,8 @@ function renderLabel() {
   elements.canvasSize.textContent = `${widthMm} × ${heightMm} mm`;
   elements.headerFontSizeOutput.value = `${elements.headerFontSize.value} px`;
   elements.bodyFontSizeOutput.value = `${elements.bodyFontSize.value} px`;
+  elements.headerLineHeightOutput.value = `${elements.headerLineHeight.value}%`;
+  elements.bodyLineHeightOutput.value = `${elements.bodyLineHeight.value}%`;
   elements.labelHeightOutput.value = `${heightMm} mm`;
 
   ctx.fillStyle = "#fff";
@@ -327,7 +333,7 @@ function renderLabel() {
   const headerSize = Number(elements.headerFontSize.value);
   const headerFont = `${headerSize}px ${elements.headerFontFamily.value}`;
   const headerLines = wrapText(elements.headerText.value, headerFont, maxWidth);
-  const headerLineHeight = headerSize * 1.18;
+  const headerLineHeight = headerSize * (Number(elements.headerLineHeight.value) / 100);
   const bodySize = Number(elements.bodyFontSize.value);
   const bodyFont = `${bodySize}px ${elements.bodyFontFamily.value}`;
   const bodySourceLines = elements.bodyText.value.split("\n").filter(line => line.trim());
@@ -341,7 +347,7 @@ function renderLabel() {
     const wrapped = wrapText(`${prefix}${lineText}`, bodyFont, maxWidth);
     bodyLines.push(...wrapped);
   }
-  const bodyLineHeight = bodySize * 1.25;
+  const bodyLineHeight = bodySize * (Number(elements.bodyLineHeight.value) / 100);
   const contentHeight =
     headerLines.length * headerLineHeight +
     (bodyLines.length ? bodyLineHeight * bodyLines.length + bodySize * 0.6 : 0);
@@ -399,7 +405,9 @@ function renderLabel() {
     );
 
     const textCanvas = document.createElement("canvas");
-    textCanvas.width = Math.max(1, Math.ceil(maxWidth));
+    const rotatedWidth = width;
+    const rotatedHeight = Number(elements.labelHeight.value) * DOTS_PER_MM;
+    textCanvas.width = Math.max(1, Math.ceil(rotatedWidth - margin * 2));
     textCanvas.height = Math.max(1, Math.ceil(contentHeight));
     const textContext = textCanvas.getContext("2d");
     textContext.fillStyle = "#000";
@@ -437,7 +445,11 @@ function renderLabel() {
     rotatedTextContext.drawImage(textCanvas, -textCanvas.width / 2, -textCanvas.height / 2);
     ctx.drawImage(
       rotatedText,
-      (width - rotatedText.width) / 2,
+      elements.textAlign.value === "left"
+        ? margin + borderWeight * 2
+        : elements.textAlign.value === "right"
+          ? width - margin - borderWeight * 2 - rotatedText.width
+          : (width - rotatedText.width) / 2,
       (height - rotatedText.height) / 2
     );
 
@@ -627,8 +639,10 @@ function saveSettings() {
     bulletStyle: elements.bulletStyle.value,
     headerFontFamily: elements.headerFontFamily.value,
     headerFontSize: elements.headerFontSize.value,
+    headerLineHeight: elements.headerLineHeight.value,
     bodyFontFamily: elements.bodyFontFamily.value,
     bodyFontSize: elements.bodyFontSize.value,
+    bodyLineHeight: elements.bodyLineHeight.value,
     textAlign: elements.textAlign.value,
     rotation: elements.rotation.value,
     labelWidth: elements.labelWidth.value,
@@ -666,8 +680,10 @@ function restoreSettings() {
     ["bulletStyle", "bulletStyle"],
     ["headerFontFamily", "headerFontFamily"],
     ["headerFontSize", "headerFontSize"],
+    ["headerLineHeight", "headerLineHeight"],
     ["bodyFontFamily", "bodyFontFamily"],
     ["bodyFontSize", "bodyFontSize"],
+    ["bodyLineHeight", "bodyLineHeight"],
     ["textAlign", "textAlign"],
     ["rotation", "rotation"],
     ["labelWidth", "labelWidth"],
@@ -767,7 +783,8 @@ elements.borderSvgUpload.addEventListener("change", () => {
 for (const element of [
   elements.headerText, elements.bodyText, elements.bulletStyle,
   elements.headerFontFamily, elements.headerFontSize, elements.bodyFontFamily,
-  elements.bodyFontSize, elements.textAlign, elements.rotation,
+  elements.bodyFontSize, elements.headerLineHeight, elements.bodyLineHeight,
+  elements.textAlign, elements.rotation,
   elements.labelWidth, elements.labelHeight, elements.borderWidth, elements.margin,
   elements.imageScale, elements.imageOpacity, elements.printerIntensity, elements.printThreshold
 ]) {

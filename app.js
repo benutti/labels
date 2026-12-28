@@ -11,6 +11,8 @@ const elements = {
   bodyFontFamily: document.querySelector("#bodyFontFamily"),
   bodyFontSize: document.querySelector("#bodyFontSize"),
   bodyFontSizeOutput: document.querySelector("#bodyFontSizeOutput"),
+  headerBold: document.querySelector("#headerBold"),
+  bodyBold: document.querySelector("#bodyBold"),
   headerLineHeight: document.querySelector("#headerLineHeight"),
   headerLineHeightOutput: document.querySelector("#headerLineHeightOutput"),
   bodyLineHeight: document.querySelector("#bodyLineHeight"),
@@ -331,11 +333,11 @@ function renderLabel() {
       : width / 2;
   const maxWidth = width - margin * 4 - borderWeight * 4;
   const headerSize = Number(elements.headerFontSize.value);
-  const headerFont = `${headerSize}px ${elements.headerFontFamily.value}`;
+  const headerFont = `${elements.headerBold.checked ? "700 " : ""}${headerSize}px ${elements.headerFontFamily.value}`;
   const headerLines = wrapText(elements.headerText.value, headerFont, maxWidth);
   const headerLineHeight = headerSize * (Number(elements.headerLineHeight.value) / 100);
   const bodySize = Number(elements.bodyFontSize.value);
-  const bodyFont = `${bodySize}px ${elements.bodyFontFamily.value}`;
+  const bodyFont = `${elements.bodyBold.checked ? "700 " : ""}${bodySize}px ${elements.bodyFontFamily.value}`;
   const bodySourceLines = elements.bodyText.value.split("\n").filter(line => line.trim());
   const bodyLines = [];
   for (const sourceLine of bodySourceLines) {
@@ -639,9 +641,11 @@ function saveSettings() {
     bulletStyle: elements.bulletStyle.value,
     headerFontFamily: elements.headerFontFamily.value,
     headerFontSize: elements.headerFontSize.value,
+    headerBold: elements.headerBold.checked,
     headerLineHeight: elements.headerLineHeight.value,
     bodyFontFamily: elements.bodyFontFamily.value,
     bodyFontSize: elements.bodyFontSize.value,
+    bodyBold: elements.bodyBold.checked,
     bodyLineHeight: elements.bodyLineHeight.value,
     textAlign: elements.textAlign.value,
     rotation: elements.rotation.value,
@@ -680,9 +684,11 @@ function restoreSettings() {
     ["bulletStyle", "bulletStyle"],
     ["headerFontFamily", "headerFontFamily"],
     ["headerFontSize", "headerFontSize"],
+    ["headerBold", "headerBold"],
     ["headerLineHeight", "headerLineHeight"],
     ["bodyFontFamily", "bodyFontFamily"],
     ["bodyFontSize", "bodyFontSize"],
+    ["bodyBold", "bodyBold"],
     ["bodyLineHeight", "bodyLineHeight"],
     ["textAlign", "textAlign"],
     ["rotation", "rotation"],
@@ -697,7 +703,11 @@ function restoreSettings() {
   ];
   for (const [key, elementName] of fields) {
     if (state[key] !== undefined && elements[elementName]) {
-      elements[elementName].value = state[key];
+      if (elements[elementName].type === "checkbox") {
+        elements[elementName].checked = Boolean(state[key]);
+      } else {
+        elements[elementName].value = state[key];
+      }
     }
   }
   if (state.border) {
@@ -782,8 +792,8 @@ elements.borderSvgUpload.addEventListener("change", () => {
 
 for (const element of [
   elements.headerText, elements.bodyText, elements.bulletStyle,
-  elements.headerFontFamily, elements.headerFontSize, elements.bodyFontFamily,
-  elements.bodyFontSize, elements.headerLineHeight, elements.bodyLineHeight,
+  elements.headerFontFamily, elements.headerFontSize, elements.headerBold, elements.bodyFontFamily,
+  elements.bodyFontSize, elements.bodyBold, elements.headerLineHeight, elements.bodyLineHeight,
   elements.textAlign, elements.rotation,
   elements.labelWidth, elements.labelHeight, elements.borderWidth, elements.margin,
   elements.imageScale, elements.imageOpacity, elements.printerIntensity, elements.printThreshold

@@ -750,14 +750,6 @@ for (const element of [
 }
 
 for (const radio of document.querySelectorAll('input[name="border"]')) {
-  radio.addEventListener("pointerdown", () => {
-    const controls = document.querySelector(".controls");
-    const panelScroll = controls?.scrollTop || 0;
-    radio.focus({ preventScroll: true });
-    if (controls) {
-      controls.scrollTop = panelScroll;
-    }
-  });
   radio.addEventListener("change", () => {
     const controls = document.querySelector(".controls");
     const panelScroll = controls?.scrollTop || 0;
@@ -765,9 +757,6 @@ for (const radio of document.querySelectorAll('input[name="border"]')) {
     saveSettings();
     if (controls) {
       controls.scrollTop = panelScroll;
-    }
-    if (radio.matches(":focus")) {
-      radio.blur({ preventScroll: true });
     }
   });
 }

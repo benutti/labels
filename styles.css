@@ -380,8 +380,18 @@ output {
   .border-grid input {
     left: 0;
     top: 0;
-    width: 1px;
-    height: 1px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .border-grid label {
+    position: relative;
+  }
+
+  .border-grid label span {
+    pointer-events: none;
   }
 
   .controls *,

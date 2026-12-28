@@ -27,7 +27,39 @@
         <label for="bodyText" class="later-label">Context text</label>
         <textarea id="bodyText" rows="4">ARCHIVE 1958
 Est. New York</textarea>
-        <small class="field-hint">Start a context line with "- " to show a bullet.</small>
+        <div class="two-column compact">
+          <div>
+            <label for="bulletStyle">Bullet style</label>
+            <select id="bulletStyle">
+              <option value="">None</option>
+              <option value="•">• Bullet</option>
+              <option value="◦">◦ Hollow bullet</option>
+              <option value="▪">▪ Black square</option>
+              <option value="▫">▫ White square</option>
+              <option value="◆">◆ Diamond</option>
+              <option value="◇">◇ White diamond</option>
+              <option value="●">● Circle</option>
+              <option value="○">○ Ring</option>
+              <option value="★">★ Star</option>
+              <option value="☆">☆ White star</option>
+              <option value="✦">✦ Sparkle</option>
+              <option value="✧">✧ White sparkle</option>
+              <option value="❖">❖ Diamond fleur</option>
+              <option value="✿">✿ Flower</option>
+              <option value="❀">❀ White flower</option>
+              <option value="♥">♥ Heart</option>
+              <option value="☙">☙ Fleuron</option>
+              <option value="❧">❧ Reversed fleuron</option>
+              <option value="❯">❯ Chevron</option>
+              <option value="→">→ Arrow</option>
+              <option value="✓">✓ Check</option>
+              <option value="—">— Dash</option>
+              <option value="·">· Dot</option>
+              <option value="⁕">⁕ Flower punctuation</option>
+            </select>
+          </div>
+        </div>
+        <small class="field-hint">Start a context line with "- " to apply the selected bullet.</small>
       </section>
 
       <section class="control-section">

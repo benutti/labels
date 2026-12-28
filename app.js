@@ -4,6 +4,7 @@ const PRINTER_WIDTH = 384;
 const elements = {
   headerText: document.querySelector("#headerText"),
   bodyText: document.querySelector("#bodyText"),
+  bulletStyle: document.querySelector("#bulletStyle"),
   headerFontFamily: document.querySelector("#headerFontFamily"),
   headerFontSize: document.querySelector("#headerFontSize"),
   headerFontSizeOutput: document.querySelector("#headerFontSizeOutput"),
@@ -333,7 +334,9 @@ function renderLabel() {
   const bodyLines = [];
   for (const sourceLine of bodySourceLines) {
     const trimmed = sourceLine.trim();
-    const prefix = trimmed.startsWith("- ") ? "• " : "";
+    const prefix = trimmed.startsWith("- ") && elements.bulletStyle.value
+      ? `${elements.bulletStyle.value} `
+      : "";
     const lineText = trimmed.startsWith("- ") ? trimmed.slice(2) : trimmed;
     const wrapped = wrapText(`${prefix}${lineText}`, bodyFont, maxWidth);
     bodyLines.push(...wrapped);
@@ -621,6 +624,7 @@ function saveSettings() {
   const state = {
     headerText: elements.headerText.value,
     bodyText: elements.bodyText.value,
+    bulletStyle: elements.bulletStyle.value,
     headerFontFamily: elements.headerFontFamily.value,
     headerFontSize: elements.headerFontSize.value,
     bodyFontFamily: elements.bodyFontFamily.value,
@@ -659,6 +663,7 @@ function restoreSettings() {
   const fields = [
     ["headerText", "headerText"],
     ["bodyText", "bodyText"],
+    ["bulletStyle", "bulletStyle"],
     ["headerFontFamily", "headerFontFamily"],
     ["headerFontSize", "headerFontSize"],
     ["bodyFontFamily", "bodyFontFamily"],
@@ -760,7 +765,7 @@ elements.borderSvgUpload.addEventListener("change", () => {
 });
 
 for (const element of [
-  elements.headerText, elements.bodyText,
+  elements.headerText, elements.bodyText, elements.bulletStyle,
   elements.headerFontFamily, elements.headerFontSize, elements.bodyFontFamily,
   elements.bodyFontSize, elements.textAlign, elements.rotation,
   elements.labelWidth, elements.labelHeight, elements.borderWidth, elements.margin,

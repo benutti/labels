@@ -365,23 +365,25 @@ function renderLabel() {
   const yStart = layoutHeight / 2 - contentHeight / 2 + headerSize * 0.45;
   let y = yStart;
 
-  ctx.font = headerFont;
-  for (const line of headerLines) {
-    ctx.fillText(line, left, y);
-    y += headerLineHeight;
+  if (elements.rotation.value !== "90") {
+    ctx.font = headerFont;
+    for (const line of headerLines) {
+      ctx.fillText(line, left, y);
+      y += headerLineHeight;
+    }
+
+    if (headerLines.length && bodyLines.length) {
+      y += bodySize * 0.15;
+    }
+
+    ctx.font = bodyFont;
+    for (const line of bodyLines) {
+      ctx.fillText(line, left, y);
+      y += bodyLineHeight;
+    }
   }
 
-  if (headerLines.length && bodyLines.length) {
-    y += bodySize * 0.15;
-  }
-
-  ctx.font = bodyFont;
-  for (const line of bodyLines) {
-    ctx.fillText(line, left, y);
-    y += bodyLineHeight;
-  }
-
-  if (uploadedImage) {
+  if (uploadedImage && elements.rotation.value !== "90") {
     const scale = Number(elements.imageScale.value) / 100;
     const opacity = Number(elements.imageOpacity.value) / 100;
     const targetWidth = width * scale;
@@ -439,6 +441,23 @@ function renderLabel() {
       previewY += bodyLineHeight;
     }
     ctx.restore();
+
+    if (uploadedImage) {
+      const scale = Number(elements.imageScale.value) / 100;
+      const opacity = Number(elements.imageOpacity.value) / 100;
+      const targetWidth = elements.canvas.width * scale;
+      const targetHeight = uploadedImage.height * targetWidth / uploadedImage.width;
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.drawImage(
+        uploadedImage,
+        elements.canvas.width / 2 - targetWidth / 2,
+        elements.canvas.height / 2 - targetHeight / 2,
+        targetWidth,
+        targetHeight
+      );
+      ctx.restore();
+    }
 
     if (uploadedImage) {
       const scale = Number(elements.imageScale.value) / 100;
